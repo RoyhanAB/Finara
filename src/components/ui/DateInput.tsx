@@ -4,6 +4,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { Calendar } from "lucide-react-native";
 import { formatDate } from "../../lib/utils/format";
 import { useSettings } from "../../store/settings";
+import { fonts } from "../../lib/constants/fonts";
 
 type Props = {
   label: string;
@@ -39,7 +40,7 @@ export const DateInput = ({ label, value, onChange }: Props) => {
 
 const styles = StyleSheet.create({
   wrap: { gap: 7 },
-  label: { fontSize: 13, fontWeight: "700" },
+  label: { fontFamily: fonts.extrabold, fontSize: 13 },
   input: { alignItems: "center", borderRadius: 18, borderWidth: 1, flexDirection: "row", gap: 10, minHeight: 52, paddingHorizontal: 16 },
-  value: { fontSize: 16, fontWeight: "700" },
+  value: { fontFamily: fonts.bold, fontSize: 16 },
 });

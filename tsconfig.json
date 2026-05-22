@@ -8,5 +8,9 @@
         "./src/*"
       ]
     }
-  }
+  },
+  "exclude": [
+    "Contoh design",
+    "node_modules"
+  ]
 }

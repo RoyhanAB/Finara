@@ -3,6 +3,7 @@ import { Alert, Pressable, StyleSheet, Switch, Text, View } from "react-native";
 import { LogOut } from "lucide-react-native";
 import { AppContainer } from "../../src/components/layout/AppContainer";
 import { ScreenHeader } from "../../src/components/layout/ScreenHeader";
+import { MascotBubble } from "../../src/components/shared/MascotBubble";
 import { Button } from "../../src/components/ui/Button";
 import { useAuth } from "../../src/store/auth";
 import { useSettings } from "../../src/store/settings";
@@ -41,6 +42,7 @@ export default function SettingsScreen() {
         <Button title="Export semua data" variant="ghost" onPress={() => Alert.alert("Segera hadir", "Export CSV/PDF disiapkan untuk roadmap berikutnya.")} />
         <Button title="Delete account" variant="danger" onPress={() => Alert.alert("Placeholder", "Penghapusan akun membutuhkan flow konfirmasi Supabase.")} />
       </View>
+      <MascotBubble expression="sleepy" title="Standby" message="Semua aman. Aku standby di sini kalau kamu butuh privacy mode atau dark mode." />
     </AppContainer>
   );
 }

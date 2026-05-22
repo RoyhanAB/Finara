@@ -1,7 +1,9 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Plus } from "lucide-react-native";
 import { useSettings } from "../../store/settings";
-import { getIcon } from "../../lib/utils/icons";
+import { FinaMascot } from "./FinaMascot";
+import { AnimatedCard } from "./AnimatedCard";
+import { fonts } from "../../lib/constants/fonts";
 
 type Props = {
   icon?: string;
@@ -13,11 +15,10 @@ type Props = {
 
 export const EmptyState = ({ icon = "Inbox", title, description, cta, onPress }: Props) => {
   const { theme } = useSettings();
-  const Icon = getIcon(icon);
   return (
-    <View style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-      <View style={[styles.icon, { backgroundColor: theme.surfaceMuted }]}>
-        <Icon color={theme.primary} size={30} />
+    <AnimatedCard style={[styles.card, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+      <View style={[styles.mascotWrap, { backgroundColor: theme.secondary }]}>
+        <FinaMascot expression={icon === "CalendarDays" || icon === "Settings" ? "sleepy" : "empty"} size={98} />
       </View>
       <Text style={[styles.title, { color: theme.text }]}>{title}</Text>
       <Text style={[styles.desc, { color: theme.muted }]}>{description}</Text>
@@ -27,15 +28,15 @@ export const EmptyState = ({ icon = "Inbox", title, description, cta, onPress }:
           <Text style={styles.ctaText}>{cta}</Text>
         </Pressable>
       ) : null}
-    </View>
+    </AnimatedCard>
   );
 };
 
 const styles = StyleSheet.create({
-  card: { alignItems: "center", borderRadius: 28, borderWidth: 1, gap: 10, padding: 24 },
-  icon: { alignItems: "center", borderRadius: 22, height: 58, justifyContent: "center", width: 58 },
-  title: { fontSize: 18, fontWeight: "800", textAlign: "center" },
-  desc: { fontSize: 14, lineHeight: 20, textAlign: "center" },
-  cta: { alignItems: "center", borderRadius: 999, flexDirection: "row", gap: 7, marginTop: 8, paddingHorizontal: 16, paddingVertical: 11 },
-  ctaText: { color: "#fff", fontWeight: "800" },
+  card: { alignItems: "center", borderRadius: 26, borderWidth: 1, gap: 10, padding: 24 },
+  mascotWrap: { alignItems: "center", borderRadius: 24, height: 116, justifyContent: "center", marginBottom: 2, width: 132 },
+  title: { fontFamily: fonts.black, fontSize: 18, textAlign: "center" },
+  desc: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 20, textAlign: "center" },
+  cta: { alignItems: "center", borderRadius: 999, elevation: 5, flexDirection: "row", gap: 7, marginTop: 8, paddingHorizontal: 16, paddingVertical: 11 },
+  ctaText: { color: "#fff", fontFamily: fonts.black },
 });

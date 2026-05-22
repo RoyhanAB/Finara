@@ -4,7 +4,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import { AppContainer } from "../../src/components/layout/AppContainer";
 import { ScreenHeader } from "../../src/components/layout/ScreenHeader";
 import { EmptyState } from "../../src/components/shared/EmptyState";
-import { InsightCard } from "../../src/components/dashboard/InsightCard";
+import { MascotBubble } from "../../src/components/shared/MascotBubble";
 import { StatCard } from "../../src/components/dashboard/StatCard";
 import { ReportChart } from "../../src/components/reports/ReportChart";
 import { TransactionItem } from "../../src/components/transactions/TransactionItem";
@@ -14,6 +14,7 @@ import { transactionService } from "../../src/lib/services/transactionService";
 import { ReportSummary, Transaction } from "../../src/types/finance";
 import { useAuth } from "../../src/store/auth";
 import { useSettings } from "../../src/store/settings";
+import { fonts } from "../../src/lib/constants/fonts";
 
 export default function ReportsScreen() {
   const { user } = useAuth();
@@ -61,7 +62,7 @@ export default function ReportsScreen() {
           <Text style={[styles.sectionTitle, { color: theme.text }]}>Trend kategori</Text>
           <ReportChart type="line" data={report.expenseByCategory.slice(0, 5)} />
           <Text style={[styles.sectionTitle, { color: theme.text }]}>Insight</Text>
-          {report.insights.map((insight) => <InsightCard key={insight} text={insight} />)}
+          {report.insights.map((insight, index) => <MascotBubble key={insight} expression={index === 0 ? "proud" : "neutral"} message={insight} />)}
           <Text style={[styles.sectionTitle, { color: theme.text }]}>Top 5 pengeluaran</Text>
           {report.topExpenses.map((tx) => <TransactionItem key={tx.id} transaction={tx} />)}
         </>
@@ -72,5 +73,5 @@ export default function ReportsScreen() {
 
 const styles = StyleSheet.create({
   statsRow: { flexDirection: "row", gap: 12 },
-  sectionTitle: { fontSize: 18, fontWeight: "900", marginTop: 6 },
+  sectionTitle: { fontFamily: fonts.black, fontSize: 18, marginTop: 6 },
 });

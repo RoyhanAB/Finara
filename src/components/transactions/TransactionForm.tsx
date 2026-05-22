@@ -8,6 +8,8 @@ import { Button } from "../ui/Button";
 import { CurrencyInput } from "../ui/CurrencyInput";
 import { DateInput } from "../ui/DateInput";
 import { TextField } from "../ui/TextField";
+import { FinaMascot } from "../shared/FinaMascot";
+import { fonts } from "../../lib/constants/fonts";
 
 type Props = {
   wallets: Wallet[];
@@ -44,7 +46,17 @@ export const TransactionForm = ({ wallets, categories, defaultValues, loading, o
     },
   });
   const type = watch("type");
+  const amount = watch("amount");
   const activeCategories = categories.filter((category) => category.type === type);
+  const finaExpression = type === "income" ? "happy" : type === "transfer" ? "focused" : amount > 500000 ? "worried" : "neutral";
+  const finaMessage =
+    type === "income"
+      ? "Mantap, ada pemasukan. Aku catat biar cashflow makin jelas."
+      : type === "transfer"
+        ? "Transfer antar wallet, saldo asal dan tujuan akan aku rapikan."
+        : amount > 500000
+          ? "Pengeluaran cukup besar. Pastikan sesuai rencana ya."
+          : "Pengeluaran ya? Aku bantu catat dengan rapi.";
 
   const chooseType = (nextType: TransactionFormValues["type"]) => {
     setValue("type", nextType);
@@ -53,6 +65,14 @@ export const TransactionForm = ({ wallets, categories, defaultValues, loading, o
 
   return (
     <View style={styles.wrap}>
+      <View style={[styles.finaPanel, { backgroundColor: theme.primary }]}>
+        <FinaMascot expression={finaExpression} size={70} />
+        <View style={styles.finaCopy}>
+          <Text style={styles.finaLabel}>Fina sedang bantu</Text>
+          <Text style={styles.finaText}>{finaMessage}</Text>
+        </View>
+      </View>
+
       <View style={[styles.segment, { backgroundColor: theme.surfaceMuted }]}>
         {(["expense", "income", "transfer"] as const).map((item) => (
           <Pressable
@@ -136,12 +156,16 @@ export const TransactionForm = ({ wallets, categories, defaultValues, loading, o
 
 const styles = StyleSheet.create({
   wrap: { gap: 15 },
+  finaPanel: { alignItems: "center", borderRadius: 24, flexDirection: "row", gap: 12, padding: 14 },
+  finaCopy: { flex: 1, gap: 4 },
+  finaLabel: { color: "rgba(255,255,255,0.58)", fontFamily: fonts.black, fontSize: 10, letterSpacing: 0.8, textTransform: "uppercase" },
+  finaText: { color: "#fff", fontFamily: fonts.extrabold, fontSize: 14, lineHeight: 20 },
   segment: { borderRadius: 18, flexDirection: "row", padding: 4 },
   segmentItem: { alignItems: "center", borderRadius: 15, flex: 1, paddingVertical: 12 },
-  segmentText: { fontSize: 13, fontWeight: "900" },
-  label: { fontSize: 13, fontWeight: "800" },
+  segmentText: { fontFamily: fonts.black, fontSize: 13 },
+  label: { fontFamily: fonts.extrabold, fontSize: 13 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 9 },
   chip: { borderRadius: 999, borderWidth: 1, paddingHorizontal: 13, paddingVertical: 10 },
-  chipText: { fontSize: 13, fontWeight: "800" },
-  error: { fontSize: 12, fontWeight: "700" },
+  chipText: { fontFamily: fonts.extrabold, fontSize: 13 },
+  error: { fontFamily: fonts.bold, fontSize: 12 },
 });

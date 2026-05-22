@@ -5,12 +5,14 @@ import { Plus, X } from "lucide-react-native";
 import { AppContainer } from "../../src/components/layout/AppContainer";
 import { ScreenHeader } from "../../src/components/layout/ScreenHeader";
 import { EmptyState } from "../../src/components/shared/EmptyState";
+import { MascotBubble } from "../../src/components/shared/MascotBubble";
 import { SavingsGoalCard } from "../../src/components/savings/SavingsGoalCard";
 import { Button } from "../../src/components/ui/Button";
 import { CurrencyInput } from "../../src/components/ui/CurrencyInput";
 import { DateInput } from "../../src/components/ui/DateInput";
 import { TextField } from "../../src/components/ui/TextField";
 import { savingsService } from "../../src/lib/services/savingsService";
+import { successTap } from "../../src/lib/utils/haptics";
 import { SavingsGoal } from "../../src/types/finance";
 import { useAuth } from "../../src/store/auth";
 import { useSettings } from "../../src/store/settings";
@@ -42,6 +44,7 @@ export default function SavingsScreen() {
       return;
     }
     await savingsService.create(user.id, { name, target_amount: target, deadline });
+    successTap();
     setName("");
     setTarget(0);
     setModal(false);
@@ -55,7 +58,16 @@ export default function SavingsScreen() {
         subtitle="Pantau tujuan dan progres dana"
         right={<Pressable onPress={() => setModal(true)} style={[styles.iconButton, { backgroundColor: theme.primary }]}><Plus color="#fff" size={22} /></Pressable>}
       />
-      {loading ? <ActivityIndicator color={theme.primary} /> : goals.length ? goals.map((goal) => <SavingsGoalCard key={goal.id} goal={goal} />) : (
+      {loading ? <ActivityIndicator color={theme.primary} /> : goals.length ? (
+        <>
+          {goals.some((goal) => goal.status === "completed" || goal.current_amount >= goal.target_amount) ? (
+            <MascotBubble expression="celebrating" tone="success" title="Goal tercapai" message="Yes! Ada target yang selesai. Ini momentum bagus buat lanjut ke target berikutnya." />
+          ) : (
+            <MascotBubble expression="happy" title="Semangat nabung" message="Goal kamu makin dekat. Sedikit demi sedikit tetap terasa hasilnya." />
+          )}
+          {goals.map((goal) => <SavingsGoalCard key={goal.id} goal={goal} />)}
+        </>
+      ) : (
         <EmptyState title="Belum ada target tabungan" description="Buat target seperti dana darurat, liburan, atau DP rumah." cta="Buat target" onPress={() => setModal(true)} icon="PiggyBank" />
       )}
       <Modal visible={modal} animationType="slide" transparent onRequestClose={() => setModal(false)}>

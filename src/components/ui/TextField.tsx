@@ -1,5 +1,6 @@
 import { Text, TextInput, TextInputProps, View, StyleSheet } from "react-native";
 import { useSettings } from "../../store/settings";
+import { fonts } from "../../lib/constants/fonts";
 
 type Props = TextInputProps & {
   label: string;
@@ -23,7 +24,7 @@ export const TextField = ({ label, error, style, ...props }: Props) => {
 
 const styles = StyleSheet.create({
   wrap: { gap: 7 },
-  label: { fontSize: 13, fontWeight: "700" },
-  input: { borderRadius: 18, borderWidth: 1, fontSize: 16, minHeight: 52, paddingHorizontal: 16 },
-  error: { fontSize: 12, fontWeight: "700" },
+  label: { fontFamily: fonts.extrabold, fontSize: 13 },
+  input: { borderRadius: 18, borderWidth: 1, fontFamily: fonts.semibold, fontSize: 16, minHeight: 52, paddingHorizontal: 16 },
+  error: { fontFamily: fonts.bold, fontSize: 12 },
 });

@@ -7,6 +7,7 @@ import { EmptyState } from "../../src/components/shared/EmptyState";
 import { TransactionForm } from "../../src/components/transactions/TransactionForm";
 import { categoryService } from "../../src/lib/services/categoryService";
 import { transactionService } from "../../src/lib/services/transactionService";
+import { successTap } from "../../src/lib/utils/haptics";
 import { walletService } from "../../src/lib/services/walletService";
 import { Category, TransactionInput, Wallet } from "../../src/types/finance";
 import { useAuth } from "../../src/store/auth";
@@ -40,6 +41,7 @@ export default function AddTransactionScreen() {
     setSubmitting(true);
     try {
       await transactionService.createTransaction(user.id, values);
+      successTap();
       Alert.alert("Berhasil", "Transaksi tersimpan dan saldo wallet sudah diperbarui.");
       router.replace("/(tabs)/transactions");
     } catch (error) {

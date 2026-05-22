@@ -3,6 +3,7 @@ import { ArrowDownLeft, ArrowRightLeft, ArrowUpRight } from "lucide-react-native
 import { Category, Transaction, Wallet } from "../../types/finance";
 import { formatDate, maskCurrencyIfPrivate } from "../../lib/utils/format";
 import { useSettings } from "../../store/settings";
+import { fonts } from "../../lib/constants/fonts";
 
 type Props = {
   transaction: Transaction;
@@ -29,16 +30,16 @@ export const TransactionItem = ({ transaction, category, wallet, onPress }: Prop
           {wallet?.name ?? "Wallet"} · {formatDate(transaction.date)}
         </Text>
       </View>
-      <Text style={[styles.amount, { color }]} numberOfLines={1}>{sign}{maskCurrencyIfPrivate(transaction.amount, privacyMode)}</Text>
+      <Text style={[styles.amount, { color: transaction.type === "expense" ? theme.text : color }]} numberOfLines={1}>{sign}{maskCurrencyIfPrivate(transaction.amount, privacyMode)}</Text>
     </Pressable>
   );
 };
 
 const styles = StyleSheet.create({
-  item: { alignItems: "center", borderRadius: 20, borderWidth: 1, flexDirection: "row", gap: 12, padding: 13 },
-  icon: { alignItems: "center", borderRadius: 16, height: 44, justifyContent: "center", width: 44 },
+  item: { alignItems: "center", borderRadius: 18, borderWidth: 1, flexDirection: "row", gap: 12, paddingVertical: 12, paddingHorizontal: 13 },
+  icon: { alignItems: "center", borderRadius: 14, height: 40, justifyContent: "center", width: 40 },
   middle: { flex: 1, gap: 4 },
-  title: { fontSize: 15, fontWeight: "800" },
-  meta: { fontSize: 12, fontWeight: "600" },
-  amount: { fontSize: 13, fontWeight: "900", maxWidth: 126, textAlign: "right" },
+  title: { fontFamily: fonts.extrabold, fontSize: 14 },
+  meta: { fontFamily: fonts.semibold, fontSize: 12 },
+  amount: { fontFamily: fonts.black, fontSize: 13, maxWidth: 126, textAlign: "right" },
 });
